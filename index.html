@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061725">
+<title>Árbol Navideño · Función Legislativa La Rioja</title>
+
+<!-- Descripción SEO y vista previa en WhatsApp / Redes sociales -->
+<meta name="description" content="Carrusel navideño interactivo con bola de nieve y fotos del equipo. Función Legislativa La Rioja.">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Función Legislativa La Rioja">
+<meta property="og:title" content="Árbol Navideño · Función Legislativa La Rioja">
+<meta property="og:description" content="Carrusel navideño interactivo con bola de nieve y fotos del equipo. Función Legislativa La Rioja.">
+<meta property="og:image" content="https://i.postimg.cc/SQ9KxHs7/consejos-tecnicos-para-hacer-fotos-en-Navidad.jpg">
+<meta property="og:image:secure_url" content="https://i.postimg.cc/SQ9KxHs7/consejos-tecnicos-para-hacer-fotos-en-Navidad.jpg">
+<meta property="og:image:alt" content="Árbol Navideño y Cabina de Fotos de la Función Legislativa La Rioja">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Árbol Navideño · Función Legislativa La Rioja">
+<meta name="twitter:description" content="Carrusel navideño interactivo con bola de nieve y fotos del equipo. Función Legislativa La Rioja.">
+<meta name="twitter:image" content="https://i.postimg.cc/SQ9KxHs7/consejos-tecnicos-para-hacer-fotos-en-Navidad.jpg">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --night: #061725;
+  --night-2: #0c293d;
+  --gold: #e8c982;
+  --gold-soft: #f3dfb0;
+  --pine: #134e35;
+  --crimson: #a8242e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 20% 25%, #16485e 0%, #092133 48%, #04111c 100%);
+}
+
+/* Estrellas sutiles de fondo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image: radial-gradient(#e7f8ff 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.tv-layout {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 28% 72%;
+  gap: 0;
+}
+
+/* ==================== COLUMNA IZQUIERDA (28%): BOLA + QR ==================== */
+.left-panel {
+  height: 100vh;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(12, 41, 61, .82) 0%, rgba(5, 19, 31, .94) 100%);
+  border-right: 1px solid rgba(232, 201, 130, .28);
+  box-shadow: 10px 0 30px rgba(0, 0, 0, .45);
+}
+
+.brand-top {
+  text-align: center;
+}
+
+.brand-top .eyebrow {
+  font-size: .62rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.brand-top h1 {
+  margin: 3px 0 0;
+  font: 700 clamp(1.25rem, 1.9vw, 1.85rem)/1.08 'Playfair Display', Georgia, serif;
+  color: #fff8e9;
+}
+
+.brand-top h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+  font-size: .82em;
+}
+
+/* Esfera navideña compacta para la columna lateral */
+.globe-wrap {
+  width: min(21vw, 250px);
+  margin: 4px auto;
+  position: relative;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .65));
+}
+
+.globe {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 30% 18%, #ffffffb8 0%, #ffffff42 9%, transparent 29%),
+    radial-gradient(ellipse at 72% 78%, #79c8e544, transparent 43%),
+    linear-gradient(145deg, #b9edff25, #8ad5ed12 40%, #d5f7ff24);
+  border: 2px solid #e7f8ffad;
+  box-shadow:
+    inset 10px 10px 22px #ffffff55,
+    inset -12px -14px 28px #5ab5d044,
+    0 0 28px #9eeaff22;
+}
+
+.globe::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  top: 7%;
+  width: 30%;
+  height: 12%;
+  border-radius: 50%;
+  background: #fff8;
+  filter: blur(7px);
+  transform: rotate(-38deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: brightness(.95) contrast(1.04) saturate(1.05);
+  mask-image: radial-gradient(circle at 50% 52%, #000 72%, rgba(0, 0, 0, .65) 90%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 52%, #000 72%, rgba(0, 0, 0, .65) 90%, transparent 100%);
+}
+
+#snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.globe-base {
+  width: 74%;
+  height: 34px;
+  margin: -4px auto 0;
+  position: relative;
+  z-index: 2;
+  border-radius: 6px 6px 16px 16px;
+  background: linear-gradient(90deg, #65452c, #c18d4d 18%, #f0d28a 48%, #a9763e 78%, #563923);
+  box-shadow: inset 0 3px 6px #fff7, 0 10px 18px #0008;
+}
+
+.base-text {
+  position: relative;
+  top: 9px;
+  text-align: center;
+  color: #593d25;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* Tarjeta QR para que los empleados suban fotos */
+.qr-box {
+  width: 100%;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(232, 201, 130, .38);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-frame img {
+  width: 82px;
+  height: 82px;
+  display: block;
+}
+
+.qr-copy {
+  text-align: left;
+}
+
+.qr-copy .qr-badge {
+  display: inline-block;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #172c36;
+  background: linear-gradient(135deg, #f0d79c, #c59b55);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.qr-copy p {
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.35;
+  color: #e9f4f8;
+}
+
+.qr-copy small {
+  display: block;
+  margin-top: 3px;
+  font-size: .66rem;
+  color: var(--gold-soft);
+}
+
+/* Barra inferior de audio y estado */
+.audio-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  font-size: .72rem;
+  color: #c8dde4;
+}
+
+.mini-btn {
+  border: 1px solid rgba(232, 201, 130, .65);
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: linear-gradient(135deg, #e9d39d, #c59b55);
+  color: #162830;
+  font: 700 .7rem 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.audio-bar input[type="range"] {
+  width: 72px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+/* ==================== COLUMNA DERECHA (72%): CARRUSEL CON GUIRNALDAS ==================== */
+.right-stage {
+  position: relative;
+  height: 100vh;
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Guirnalda perimetral de follaje y luces navideñas */
+.garland-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  padding: 22px;
+  background:
+    linear-gradient(90deg, #1b6b43 0%, #0e3f27 50%, #1b6b43 100%) top / 100% 18px no-repeat,
+    linear-gradient(90deg, #1b6b43 0%, #0e3f27 50%, #1b6b43 100%) bottom / 100% 18px no-repeat,
+    linear-gradient(180deg, #1b6b43 0%, #0e3f27 50%, #1b6b43 100%) left / 18px 100% no-repeat,
+    linear-gradient(180deg, #1b6b43 0%, #0e3f27 50%, #1b6b43 100%) right / 18px 100% no-repeat;
+  box-shadow:
+    inset 0 0 0 3px rgba(232, 201, 130, .55),
+    0 20px 50px rgba(0, 0, 0, .55);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Luces navideñas parpadeantes en el borde superior e inferior */
+.lights-row {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  height: 16px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.lights-row.top { top: 4px; }
+.lights-row.bottom { bottom: 4px; }
+
+.bulb {
+  width: 10px;
+  height: 12px;
+  border-radius: 50% 50% 45% 45%;
+  animation: blinkLight 1.6s infinite alternate ease-in-out;
+}
+
+.bulb:nth-child(4n+1) { background: #ff4d5a; box-shadow: 0 0 10px #ff4d5a; animation-delay: 0s; }
+.bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 10px #ffd166; animation-delay: .35s; }
+.bulb:nth-child(4n+3) { background: #4cd97b; box-shadow: 0 0 10px #4cd97b; animation-delay: .7s; }
+.bulb:nth-child(4n+4) { background: #6ec6ff; box-shadow: 0 0 10px #6ec6ff; animation-delay: 1.05s; }
+
+@keyframes blinkLight {
+  0% { opacity: .45; transform: scale(.92); }
+  100% { opacity: 1; transform: scale(1.12); }
+}
+
+/* Lazos dorados y rojos en las 4 esquinas */
+.corner-bow {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff5e6c, #9e1924 72%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  z-index: 7;
+}
+
+.corner-bow.tl { top: -8px; left: -8px; }
+.corner-bow.tr { top: -8px; right: -8px; }
+.corner-bow.bl { bottom: -8px; left: -8px; }
+.corner-bow.br { bottom: -8px; right: -8px; }
+
+/* Área del carrusel */
+.carousel-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #05121d;
+  border: 1px solid rgba(232, 201, 130, .35);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .85s ease, transform 1.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+/* Fondo difuminado para fotos verticales sin franjas feas */
+.slide-bg {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(.42) saturate(1.2);
+  transform: scale(1.1);
+}
+
+.slide-photo {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.recent-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 4;
+  background: linear-gradient(135deg, #ffd166, #e09f24);
+  color: #1c2226;
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+}
+
+.caption-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 20px 26px;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 15, 25, .88) 45%, rgba(4, 15, 25, .96) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.caption-message {
+  margin: 0;
+  font: 600 clamp(1.15rem, 2.1vw, 1.85rem)/1.25 'Playfair Display', Georgia, serif;
+  color: #fff8e9;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .75);
+}
+
+.caption-author {
+  flex-shrink: 0;
+  font-size: clamp(.85rem, 1.25vw, 1.1rem);
+  font-weight: 600;
+  color: var(--gold);
+  background: rgba(6, 23, 37, .75);
+  border: 1px solid rgba(232, 201, 130, .4);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.counter-pill {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  font-size: .78rem;
+  color: #e8f4f8;
+  background: rgba(6, 23, 37, .72);
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+</style>
+</head>
+<body>
+
+<div class="tv-layout">
+
+  <!-- IZQUIERDA (28%): BOLA DE NIEVE + QR + MÚSICA -->
+  <aside class="left-panel">
+    <div class="brand-top">
+      <div class="eyebrow">Patio Legislativo · La Rioja</div>
+      <h1>Felices Fiestas <span>y próspero Año Nuevo</span></h1>
+    </div>
+
+    <div class="globe-wrap">
+      <div class="globe" id="globe">
+        <div class="scene" aria-hidden="true">
+          <img
+            class="scene-img"
+            src="https://i.postimg.cc/G3DdF676/istockphoto-2241612467-612x612.png"
+            alt=""
+            loading="eager"
+            decoding="async">
+        </div>
+        <canvas id="snow"></canvas>
+      </div>
+      <div class="globe-base">
+        <div class="base-text">Función Legislativa · 2026</div>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      <div class="qr-frame">
+        <img id="qrImg" src="" alt="QR para subir fotos desde el celular">
+      </div>
+      <div class="qr-copy">
+        <span class="qr-badge">📸 ¡Subí tu foto!</span>
+        <p>Escaneá el QR con tu celular, sacá tu foto frente al árbol y mirala acá.</p>
+        <small id="syncStatus">Conectando con la planilla...</small>
+      </div>
+    </div>
+
+    <div class="audio-bar">
+      <button class="mini-btn" id="toggleAudioBtn" type="button">▶ Música</button>
+      <input type="range" id="volRange" min="0" max="1" step="0.02" value="0.45" aria-label="Volumen">
+      <span id="volLabel">45%</span>
+    </div>
+  </aside>
+
+  <!-- DERECHA (72%): CARRUSEL RODEADO DE GUIRNALDAS -->
+  <section class="right-stage" aria-label="Carrusel de fotos navideñas">
+    <div class="garland-frame">
+      <div class="corner-bow tl">🎀</div>
+      <div class="corner-bow tr">🎀</div>
+      <div class="corner-bow bl">🎀</div>
+      <div class="corner-bow br">🎀</div>
+
+      <div class="lights-row top" id="lightsTop"></div>
+      <div class="lights-row bottom" id="lightsBottom"></div>
+
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="counter-pill" id="counterPill">0 / 0</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<audio id="christmasAudio" preload="auto" loop playsinline
+  src="https://raw.githack.com/intelliwebs/mp3/main/Bobby%20Helms%20-%20Jingle%20Bell%20Rock%20(Lyrics).mp3">
+</audio>
+
+<script>
+(() => {
+  // ==================== CONFIGURACIÓN ====================
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdrZA-cBOXQ6Nd-MXIp3TN3iC8fMcRvyEP4rCQr1jmSZ49c-j93ReN7uVXUsyUejn_/exec';
+  // Cambiá CABINA_URL por la URL pública donde alojes cabina.html (ej. https://tu-usuario.github.io/navidad/cabina.html)
+  const CABINA_URL = 'https://intelliwebs.github.io/fotonavidad/cabina.html';
+
+  const SLIDE_INTERVAL_MS = 6500;   // Tiempo que se muestra cada foto
+  const POLL_INTERVAL_MS  = 15000;  // Cada cuánto consulta nuevas fotos a la planilla
+  const AUTO_SHAKE_MS     = 22000;  // Cada cuánto se agita sola la bola de nieve en el TV
+
+  // Foto de respaldo si la planilla todavía no tiene registros aprobados
+  const FALLBACK_PHOTOS = [{
+    id: '0',
+    nombre: 'Función Legislativa La Rioja',
+    mensaje: '¡Escaneá el QR y compartí tu foto junto al árbol navideño!',
+    url: 'https://i.postimg.cc/d3c7cV2b/Logotipo-navideno-de-la-Legislatura-Riojana.png',
+    esReciente: false
+  }];
+
+  // ==================== GENERAR LUCES EN GUIRNALDAS ====================
+  function buildLights(containerId, count) {
+    const el = document.getElementById(containerId);
+    for (let i = 0; i < count; i++) {
+      const bulb = document.createElement('span');
+      bulb.className = 'bulb';
+      el.appendChild(bulb);
+    }
+  }
+  buildLights('lightsTop', 22);
+  buildLights('lightsBottom', 22);
+
+  // ==================== GENERAR CÓDIGO QR ====================
+  const qrImg = document.getElementById('qrImg');
+  qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&data=${encodeURIComponent(CABINA_URL)}`;
+
+  // ==================== BOLA DE NIEVE ====================
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  const globe = document.getElementById('globe');
+
+  let w = 0, h = 0, flakes = [], activeUntil = 0;
+
+  function resizeSnow() {
+    const rect = globe.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = rect.width;
+    h = rect.height;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    flakes = Array.from({ length: 95 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1 + Math.random() * 2.2,
+      vy: .25 + Math.random() * .75,
+      vx: (Math.random() - .5) * .35,
+      a: .35 + Math.random() * .6,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function shakeGlobe() {
+    activeUntil = performance.now() + 9000;
+    flakes.forEach(f => {
+      f.vy = 1.6 + Math.random() * 3.4;
+      f.vx = (Math.random() - .5) * 3.2;
+      f.y = Math.random() * h;
+    });
+  }
+
+  function drawSnow(t) {
+    ctx.clearRect(0, 0, w, h);
+    const lively = t < activeUntil;
+
+    flakes.forEach(f => {
+      f.phase += .018;
+      f.x += f.vx + Math.sin(f.phase) * .22;
+      f.y += f.vy * (lively ? 1 : .42);
+
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      if (f.x > w + 5) f.x = -5;
+      if (f.x < -5) f.x = w + 5;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+      ctx.fill();
+
+      f.vx *= lively ? .992 : .995;
+      f.vy = Math.max(lively ? .35 : .18, f.vy * (lively ? .992 : .995));
+    });
+
+    requestAnimationFrame(drawSnow);
+  }
+
+  window.addEventListener('resize', resizeSnow);
+  resizeSnow();
+  shakeGlobe();
+  requestAnimationFrame(drawSnow);
+  setInterval(shakeGlobe, AUTO_SHAKE_MS);
+
+  // ==================== AUDIO ====================
+  const audio = document.getElementById('christmasAudio');
+  const toggleAudioBtn = document.getElementById('toggleAudioBtn');
+  const volRange = document.getElementById('volRange');
+  const volLabel = document.getElementById('volLabel');
+  audio.volume = 0.45;
+
+  async function toggleAudio() {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        toggleAudioBtn.textContent = '❚❚ Pausa';
+      } catch (_) {
+        toggleAudioBtn.textContent = '▶ Música';
+      }
+    } else {
+      audio.pause();
+      toggleAudioBtn.textContent = '▶ Música';
+    }
+  }
+
+  toggleAudioBtn.addEventListener('click', toggleAudio);
+  volRange.addEventListener('input', () => {
+    audio.volume = Number(volRange.value);
+    volLabel.textContent = Math.round(audio.volume * 100) + '%';
+  });
+  // En navegadores de TV, el primer clic en cualquier parte habilita el audio
+  document.addEventListener('click', () => {
+    if (audio.paused) toggleAudio();
+  }, { once: true });
+
+  // ==================== CARRUSEL CON PRIORIDAD A LAS ÚLTIMAS 5 ====================
+  const viewport = document.getElementById('carouselViewport');
+  const counterPill = document.getElementById('counterPill');
+  const syncStatus = document.getElementById('syncStatus');
+
+  let playlist = [...FALLBACK_PHOTOS];
+  let slideIndex = 0;
+  let lastTopIdsKey = '';
+
+  function buildPlaylistWithRecentPriority(rawFotos) {
+    if (!rawFotos || !rawFotos.length) return [...FALLBACK_PHOTOS];
+
+    // Las últimas 5 fotos agregadas (al final de la planilla) reciben prioridad
+    const total = rawFotos.length;
+    const recentSlice = rawFotos.slice(-5).reverse().map(f => ({ ...f, esReciente: true }));
+    const olderSlice = rawFotos.slice(0, Math.max(0, total - 5)).reverse().map(f => ({ ...f, esReciente: false }));
+
+    // Intercalamos las últimas 5 para que aparezcan seguido sin ocultar las anteriores
+    const ordered = [];
+    const maxLen = Math.max(recentSlice.length, olderSlice.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (recentSlice[i]) ordered.push(recentSlice[i]);
+      if (olderSlice[i]) ordered.push(olderSlice[i]);
+    }
+    return ordered;
+  }
+
+  function renderSlides() {
+    viewport.querySelectorAll('.slide').forEach(s => s.remove());
+
+    playlist.forEach((item, idx) => {
+      const slide = document.createElement('article');
+      slide.className = 'slide' + (idx === 0 ? ' active' : '');
+
+      const safeUrl = String(item.url).replace(/"/g, '&quot;');
+      const badgeHtml = item.esReciente
+        ? `<span class="recent-badge">✨ Últimas fotos · Recién llegada</span>`
+        : '';
+
+      slide.innerHTML = `
+        <div class="slide-bg" style="background-image:url('${safeUrl}')"></div>
+        <img class="slide-photo" src="${safeUrl}" alt="${escapeHtml(item.mensaje)}" loading="eager">
+        ${badgeHtml}
+        <div class="caption-bar">
+          <p class="caption-message">${escapeHtml(item.mensaje)}</p>
+          <span class="caption-author">🎄 ${escapeHtml(item.nombre)}</span>
+        </div>
+      `;
+      viewport.appendChild(slide);
+    });
+
+    slideIndex = 0;
+    updateCounter();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function updateCounter() {
+    counterPill.textContent = `${slideIndex + 1} / ${playlist.length}`;
+  }
+
+  function nextSlide() {
+    const slides = viewport.querySelectorAll('.slide');
+    if (!slides.length) return;
+    slides[slideIndex].classList.remove('active');
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add('active');
+    updateCounter();
+  }
+
+  async function fetchPhotosFromSheet() {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PEGA_AQUI')) {
+      syncStatus.textContent = 'Modo prueba (pegá URL de Apps Script)';
+      return;
+    }
+
+    try {
+      const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
+      const data = await res.json();
+      if (!data.ok || !Array.isArray(data.fotos)) return;
+
+      const nextList = buildPlaylistWithRecentPriority(data.fotos);
+      const signature = nextList.map(x => `${x.id}:${x.url}`).join('|');
+
+      if (signature !== lastTopIdsKey) {
+        const hadPrevious = lastTopIdsKey !== '';
+        lastTopIdsKey = signature;
+        playlist = nextList;
+        renderSlides();
+        if (hadPrevious) shakeGlobe(); // ¡Agita la bola cuando llega una foto nueva!
+      }
+
+      syncStatus.textContent = `✓ Sincronizado (${data.fotos.length} fotos)`;
+    } catch (_) {
+      syncStatus.textContent = 'Reintentando conexión...';
+    }
+  }
+
+  renderSlides();
+  fetchPhotosFromSheet();
+  setInterval(nextSlide, SLIDE_INTERVAL_MS);
+  setInterval(fetchPhotosFromSheet, POLL_INTERVAL_MS);
+})();
+</script>
+</body>
+</html>
